@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.local.remote-unlock</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/你的用户名/Documents/remote-unlock/remote-unlock</string>
+    </array>
+
+    <!-- 触发文件被修改时，launchd 在用户桌面会话（Aqua）里执行上面的程序。
+         这是免 sudo 的关键：SSH 会话不在桌面会话里，自己注入按键会被丢弃。 -->
+    <key>WatchPaths</key>
+    <array>
+        <string>/Users/你的用户名/.config/remote-unlock/trigger</string>
+    </array>
+
+    <!-- RunAtLoad=true：开机登录后立即执行一次。程序会先查屏幕锁定状态：
+         未锁则打印"屏幕本来就没锁"无害退出；锁着则顺手解锁。这同时是一次开机自检。 -->
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>/Users/你的用户名/.config/remote-unlock/agent.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/你的用户名/.config/remote-unlock/agent.log</string>
+</dict>
+</plist>
